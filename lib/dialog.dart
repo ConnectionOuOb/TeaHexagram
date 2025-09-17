@@ -42,6 +42,7 @@ Widget popUpImage(BuildContext context, PopImage popImage) {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(popImage.imageText, style: const TextStyle(fontSize: 22)),
+                          /*
                           const SizedBox(height: 10),
                           const Divider(),
                           const SizedBox(height: 10),
@@ -55,7 +56,7 @@ Widget popUpImage(BuildContext context, PopImage popImage) {
                                   "${e.key + 1}. ${e.value}",
                                   style: TextStyle(fontSize: 16, color: Colors.grey[800]),
                                 ),
-                              ),
+                              ),*/
                         ],
                       ),
                     ),
@@ -78,4 +79,4 @@ Widget popUpImage(BuildContext context, PopImage popImage) {
       );
     },
   );
-} 
+}
