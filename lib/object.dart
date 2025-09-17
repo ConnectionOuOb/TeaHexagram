@@ -2,8 +2,13 @@ class PopImage {
   bool isShow = true;
   double x, y, width, height;
   String path2Image;
-  String imageName;
-  String imageText;
+  String teaType;
+  String teaMethod;
+  String teaName;
+  String gramName;
+  String description;
+  String prompt;
+  String reason;
 
   PopImage(
     this.x,
@@ -11,7 +16,16 @@ class PopImage {
     this.width,
     this.height,
     this.path2Image,
-    this.imageName,
-    this.imageText,
+    this.teaType,
+    this.teaMethod,
+    this.teaName,
+    this.gramName,
+    this.description,
+    this.prompt,
+    this.reason,
   );
+
+
+  get imageName => "$teaType - $teaMethod - $teaName - $gramName";
+  get imageText => "$description\n\n$reason";
 } 

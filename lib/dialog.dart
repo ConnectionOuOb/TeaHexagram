@@ -42,21 +42,15 @@ Widget popUpImage(BuildContext context, PopImage popImage) {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(popImage.imageText, style: const TextStyle(fontSize: 22)),
-                          /*
                           const SizedBox(height: 10),
                           const Divider(),
                           const SizedBox(height: 10),
                           const Text(
-                            "關鍵提示詞:",
+                            "提示詞:",
                             style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                           ),
                           const SizedBox(height: 5),
-                          ...popImage.prompts.asMap().entries.map(
-                                (e) => Text(
-                                  "${e.key + 1}. ${e.value}",
-                                  style: TextStyle(fontSize: 16, color: Colors.grey[800]),
-                                ),
-                              ),*/
+                          Text(popImage.prompt, style: const TextStyle(fontSize: 22)),
                         ],
                       ),
                     ),
