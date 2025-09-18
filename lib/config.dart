@@ -507,20 +507,20 @@ List<PopImage> popImages = [
     'Misty morning tea garden, tender dewdrop buds glistening, placed in a celadon cup with fresh sweetness. Distant sky light and drifting clouds merge gracefully, symbolizing a chance encounter with heavenly dew. Realistic Chinese style, soft dawn glow, dynamic mist and breeze, tranquil yet poetic atmosphere.',
     '姤卦象徵偶遇相合，甘露芽頭細嫩，如偶遇天露之甘。',
   ),
-  // 5-2 萃卦
+  // 5-2 大過卦
   PopImage(
     480,
     1890,
     195,
     260,
-    'assets/reference/抹茶_萃卦.png',
-    '綠茶',
-    '加花煎',
-    '抹茶',
-    '萃卦',
-    '萬葉同歸，一碗聚合。',
-    'Ancient Chinese teahouse table, matcha finely ground into vivid green powder, countless leaves united in one bowl. Distant mountains and rivers converge in harmony, symbolizing unity and gathering. Realistic style, soft natural light, drifting tea steam, dynamic motion of grinding, poetic and tranquil Chinese atmosphere.',
-    '萃卦象徵聚集合一，抹茶研磨成粉，萬葉化為一碗。',
+    'assets/reference/老叢水仙_大過卦.png',
+    '黑茶',
+    '重烘',
+    '鳳凰普洱',
+    '老叢水仙_大過卦',
+    '天地和泰，圓融普香.',
+    '山間茶園，鳳凰普洱湯色和潤，置青瓷盞，茶氣氤氳。天地交泰，雲霧繚繞，，展圓融普香之美。',
+    '泰卦象徵天地交泰，鳳凰普洱湯色和潤，圓融和美.',
   ),
   // 5-3 鼎卦
   PopImage(
