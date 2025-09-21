@@ -6,7 +6,7 @@ List<PopImage> popImages = [
   // 第1行 (Y: 410)
   // 1-1 乾卦
   PopImage(
-    200,
+    205,
     410,
     195,
     260,
@@ -128,7 +128,7 @@ List<PopImage> popImages = [
   // 第2行 (Y: 780)
   // 2-1 履卦
   PopImage(
-    200,
+    205,
     780,
     195,
     260,
@@ -250,7 +250,7 @@ List<PopImage> popImages = [
   // 第3行 (Y: 1150)
   // 3-1 同人卦
   PopImage(
-    200,
+    205,
     1150,
     195,
     260,
@@ -372,7 +372,7 @@ List<PopImage> popImages = [
   // 第4行 (Y: 1520)
   // 4-1 无妄卦
   PopImage(
-    200,
+    205,
     1520,
     195,
     260,
@@ -494,7 +494,7 @@ List<PopImage> popImages = [
   // 第5行 (Y: 1890)
   // 5-1 姤卦
   PopImage(
-    200,
+    205,
     1890,
     195,
     260,
@@ -537,35 +537,35 @@ List<PopImage> popImages = [
     'Ancient stone table in a grand teahouse, Junshan Yinzhen yellow tea glowing within a celadon cup, radiating the solemn weight of a ritual cauldron. Distant mountains and vast lake shimmer with majesty, symbolizing civilization upheld. Realistic Chinese style, rising steam like sacred aura, dynamic atmosphere of reverence, grandeur, and timeless heritage.',
     '鼎卦象徵承載文明，君山銀針黃茶貴重，歷為貢品，如鼎承重器。',
   ),
-  // 5-4 巽卦
+  // 5-4 恆卦
   PopImage(
     1040,
     1890,
     195,
     260,
-    'assets/reference/屋瓦紅茶_巽卦.png',
-    '紅茶',
-    '印度工法',
-    '屋瓦紅茶',
-    '巽卦',
-    '香氣入骨，韻味深藏。',
-    'On a teahouse table, Wawa black tea rests in a celadon cup, its aroma deep and restrained, flavor sinking long into the throat. In the distance, forests sway gently yet conceal their depths. Realistic Chinese style, drifting steam, layered shadows, dynamic atmosphere of hidden power, inward flow, and silent depth.',
-    '巽卦象徵入而不出，屋瓦紅茶香氣沉潛，茶味入喉深長。',
+    'assets/reference/壽眉_恆卦.png',
+    '白茶',
+    '萎凋',
+    '壽眉',
+    '恆卦',
+    '歲月恒久，茶香常新.',
+    'Ancient storied teahouse, Shoumei tea aged long in storage, its fragrance growing richer, resting freshly upon a bamboo table. Beyond, vast mountains and endless rivers stretch into eternity, symbolizing unceasing endurance. Realistic Chinese style, drifting steam, shifting mists, dynamic yet solemn atmosphere of longevity, constancy, and timeless strength.',
+    '恆卦象徵長久不息，壽眉耐儲久放愈香，正應長壽恆久之象.',
   ),
-  // 5-5 升卦
+  // 5-5 巽卦
   PopImage(
     1320,
     1890,
     195,
     260,
     'assets/reference/玫瑰茶_升卦.png',
-    '綠茶',
-    '加花煎',
-    '玫瑰茶',
-    '升卦',
-    '花香升揚，心境舒展。',
-    'Realistic Chinese teahouse, celadon cup with steaming rose tea, fragrance in air, blossoms glowing softly. Flowering branches sway gracefully in the breeze, symbolizing rising fortune. Gentle light, drifting steam, dynamic natural motion, serene yet uplifting atmosphere, poetic mood in traditional Chinese style.',
-    '升卦象徵逐步高升，玫瑰茶花香芬芳，飲後心境舒展，有漸進向上的意涵。',
+    '紅茶',
+    '印度工法',
+    '屋瓦紅茶',
+    '巽卦',
+    '香氣入骨，韻味深藏.',
+    'On a teahouse table, Wawa black tea rests in a celadon cup, its aroma deep and restrained, flavor sinking long into the throat. In the distance, forests sway gently yet conceal their depths. Realistic Chinese style, drifting steam, layered shadows, dynamic atmosphere of hidden power, inward flow, and silent depth.',
+    '巽卦象徵入而不出，屋瓦紅茶香氣沉潛，茶味入喉深長.',
   ),
   // 5-6 井卦
   PopImage(
@@ -597,26 +597,26 @@ List<PopImage> popImages = [
     '古茶肆，章平水仙經焙火，茶湯陳香新生。案上茶具古樸，，寓化腐為新之轉化之美。',
     '蠱卦象徵化腐為新，章平水仙經繁複焙火，轉化陳味成香。',
   ),
-  // 5-8 晉卦
+  // 5-8 復卦
   PopImage(
     2150,
     1890,
     195,
     260,
-    'assets/reference/新藝白茶_晉卦.png',
-    '白茶',
-    '柔捻',
-    '新藝白茶',
-    '晉卦',
-    '新藝上進，光明自顯。',
-    'Innovative Xingyi white tea, delicate fragrance rising brightly from a refined cup, symbol of progress and renewal. In the distance, the sun ascends magnificently over the horizon, flooding mountains with golden light. Realistic Chinese style, dynamic steam, radiant sunrise, powerful atmosphere of advancement, brilliance, and upward momentum.',
-    '晉卦象徵光明上進，新藝白茶工藝創新，步步高升。',
+    'assets/reference/小紅袍_復卦.png',
+    '青茶',
+    '中烘',
+    '小紅袍',
+    '復卦',
+    '分支回源，本味重現.',
+    '武夷山間，小紅袍茶樹回溯源本，置石案茶香濃郁。遠山層疊，，寓循環回歸之本味重現。',
+    '復卦象徵循環回歸，小紅袍茶由大紅袍分支，回溯源本.',
   ),
 
   // 第6行 (Y: 2260)
   // 6-1 訟卦
   PopImage(
-    200,
+    205,
     2260,
     195,
     260,
@@ -738,7 +738,7 @@ List<PopImage> popImages = [
   // 第7行 (Y: 2630)
   // 7-1 遯卦
   PopImage(
-    200,
+    205,
     2630,
     195,
     260,
@@ -787,14 +787,15 @@ List<PopImage> popImages = [
     2630,
     195,
     260,
-    'assets/reference/溫州黃湯_艮卦.png',
-    '黃茶',
-    '小黃中烘',
-    '溫州黃湯',
-    '艮卦',
-    '靜止安然，韻味深長。',
-    'On a solemn teahouse table, Huangtang tea rests in a celadon cup, its liquor calm and still, flavor deep and enduring. Distant mountains stand motionless in quiet strength, symbolizing steadfast rest. Realistic Chinese style, gentle steam rising slowly, heavy stillness in mist, atmosphere of stability, endurance, and tranquil permanence.',
-    '艮卦象徵止而不行，黃湯湯色沉靜，韻味安定持久。',
+    'assets/reference/湖紅工夫_小過卦.png',
+    '紅茶',
+    '中烘',
+    '湖紅工夫',
+    '小過卦',
+    '細緻溫潤，謹慎有度。',
+    'On a teahouse table, Lake Red Gongfu tea rests in a celadon cup, its gentle fragrance rising with subtle grace. In the distance, tranquil lake waters shimmer softly, symbolizing careful detail and tender restraint. Realistic Chinese style, dynamic yet delicate motion, atmosphere of refinement, caution, and understated harmony.',
+    '小過卦象徵謹慎細微，湖紅工夫工序精細，香氣柔和不張揚。',
+
   ),
   // 7-5 謙卦
   PopImage(
@@ -802,14 +803,14 @@ List<PopImage> popImages = [
     2630,
     195,
     260,
-    'assets/reference/廣東千兩_謙卦.png',
-    '黑茶',
-    '重烘',
-    '廣東千兩',
-    '謙卦',
-    '高大謙和，厚實平順。',
-    'In an ancient teahouse, towering Qianliang tea columns stand with solemn presence, their flavor plain yet profoundly heavy. Distant mountains rise in soft elegance, symbolizing greatness tempered with humility. Realistic Chinese style, drifting steam, subtle mists, dynamic contrast of towering form and grounded spirit, atmosphere of strength in modest grace.',
-    '謙卦象徵高而能下，千兩茶形高大卻味平實，謙而有德。',
+    'assets/reference/蒙頂黃芽_漸卦.png',
+    '黃茶',
+    '小黃中烘',
+    '蒙頂黃芽',
+    '漸卦',
+    '細芽漸展，滋味和合。',
+    'At dawn in a tea garden, tender Huangya buds slowly unfold, resting on a bamboo table with gentle, harmonious flavor. In the distance, young birds grow new feathers amid misty hills, symbolizing gradual union. Realistic Chinese style, drifting steam, soft light, dynamic yet serene atmosphere of steady growth and harmony.',
+    '漸卦象徵漸進和合，黃芽細小，滋味需慢慢展開，如鳥漸羽成。',
   ),
   // 7-6 蹇卦
   PopImage(
@@ -832,14 +833,14 @@ List<PopImage> popImages = [
     2630,
     195,
     260,
-    'assets/reference/蒙頂黃芽_漸卦.png',
+    'assets/reference/溫州黃湯_艮卦.png',
     '黃茶',
     '小黃中烘',
-    '蒙頂黃芽',
-    '漸卦',
-    '細芽漸展，滋味和合。',
-    'At dawn in a tea garden, tender Huangya buds slowly unfold, resting on a bamboo table with gentle, harmonious flavor. In the distance, young birds grow new feathers amid misty hills, symbolizing gradual union. Realistic Chinese style, drifting steam, soft light, dynamic yet serene atmosphere of steady growth and harmony.',
-    '漸卦象徵漸進和合，黃芽細小，滋味需慢慢展開，如鳥漸羽成。',
+    '溫州黃湯',
+    '艮卦',
+    '靜止安然，韻味深長。',
+    'On a solemn teahouse table, Huangtang tea rests in a celadon cup, its liquor calm and still, flavor deep and enduring. Distant mountains stand motionless in quiet strength, symbolizing steadfast rest. Realistic Chinese style, gentle steam rising slowly, heavy stillness in mist, atmosphere of stability, endurance, and tranquil permanence.',
+    '艮卦象徵止而不行，黃湯湯色沉靜，韻味安定持久。',
   ),
   // 7-8 小過卦
   PopImage(
@@ -847,20 +848,20 @@ List<PopImage> popImages = [
     2630,
     195,
     260,
-    'assets/reference/湖紅工夫_小過卦.png',
-    '紅茶',
-    '中烘',
-    '湖紅工夫',
-    '小過卦',
-    '細緻溫潤，謹慎有度。',
-    'On a teahouse table, Lake Red Gongfu tea rests in a celadon cup, its gentle fragrance rising with subtle grace. In the distance, tranquil lake waters shimmer softly, symbolizing careful detail and tender restraint. Realistic Chinese style, dynamic yet delicate motion, atmosphere of refinement, caution, and understated harmony.',
-    '小過卦象徵謹慎細微，湖紅工夫工序精細，香氣柔和不張揚。',
+    'assets/reference/廣東千兩_謙卦.png',
+    '黑茶',
+    '重烘',
+    '廣東千兩',
+    '謙卦',
+    '高大謙和，厚實平順。',
+    'In an ancient teahouse, towering Qianliang tea columns stand with solemn presence, their flavor plain yet profoundly heavy. Distant mountains rise in soft elegance, symbolizing greatness tempered with humility. Realistic Chinese style, drifting steam, subtle mists, dynamic contrast of towering form and grounded spirit, atmosphere of strength in modest grace.',
+    '謙卦象徵高而能下，千兩茶形高大卻味平實，謙而有德。',
   ),
 
   // 第8行 (Y: 3000)
   // 8-1 否卦
   PopImage(
-    200,
+    205,
     3000,
     195,
     260,
@@ -873,7 +874,7 @@ List<PopImage> popImages = [
     '古倉深處，磚茶緊壓堅硬，靜置木案待啟。茶氣潛藏，遠山暗淡，，寓閉塞待開之沉靜。',
     '否卦象徵閉塞難通，磚茶緊壓堅硬，需久泡方顯。',
   ),
-  // 8-2 恆卦
+  // 8-2 翠卦
   PopImage(
     480,
     3000,
@@ -888,39 +889,24 @@ List<PopImage> popImages = [
     'Ancient storied teahouse, Shoumei tea aged long in storage, its fragrance growing richer, resting freshly upon a bamboo table. Beyond, vast mountains and endless rivers stretch into eternity, symbolizing unceasing endurance. Realistic Chinese style, drifting steam, shifting mists, dynamic yet solemn atmosphere of longevity, constancy, and timeless strength.',
     '恆卦象徵長久不息，壽眉耐儲久放愈香，正應長壽恆久之象。',
   ),
-  // 8-3 觀卦
+  // 8-3 卦
   PopImage(
     760,
     3000,
     195,
     260,
-    'assets/reference/永春佛手_觀卦.png',
-    '青茶',
-    '輕烘',
-    '永春佛手',
-    '觀卦',
-    '佛手觀心，靜照自明。',
-    'On a quiet bamboo table, Buddha\'s Hand tea leaves shaped like a palm rest with solemn elegance, inviting reflection. Distant mountains veiled in drifting clouds embody contemplation of world and self. Realistic Chinese style, gentle steam, swirling mists, dynamic yet serene atmosphere of inner vision and mindful clarity.',
-    '觀卦象徵觀照省思，佛手茶葉形似手掌，寓意觀世觀心。',
+    'assets/reference/新藝白茶_晉卦.png',
+    '白茶',
+    '柔捻',
+    '新藝白茶',
+    '晉卦',
+    '新藝上進，光明自顯.',
+    'Innovative Xingyi white tea, delicate fragrance rising brightly from a refined cup, symbol of progress and renewal. In the distance, the sun ascends magnificently over the horizon, flooding mountains with golden light. Realistic Chinese style, dynamic steam, radiant sunrise, powerful atmosphere of advancement, brilliance, and upward momentum.',
+    '晉卦象徵光明上進，新藝白茶工藝創新，步步高升.',
   ),
-  // 8-4 大過卦
+  // 8-4 豫卦
   PopImage(
     1040,
-    3000,
-    195,
-    260,
-    'assets/reference/老叢水仙_大過卦.png',
-    '青茶',
-    '重烘',
-    '老叢水仙',
-    '大過卦',
-    '老叢蒼勁，厚重超常。',
-    '老叢水仙古樹蒼勁，茶氣厚重，置石案超凡。遠處山岩險峻，，寓承重超常之氣勢。',
-    '大過卦象徵承重超常，老叢水仙茶樹歷史悠久，茶氣厚重超凡。',
-  ),
-  // 8-5 豫卦
-  PopImage(
-    1320,
     3000,
     195,
     260,
@@ -932,6 +918,21 @@ List<PopImage> popImages = [
     '花香滿懷，喜悅自生。',
     '閩南茶園，鐵觀音葉片清香，置青瓷盞花果馥郁。遠山雲霧，，展喜悅安和之舒展心境。',
     '豫卦象徵喜悅安和，鐵觀音香氣花果馥郁，飲之心境舒展，正合安樂之象。',
+  ),
+  // 8-5 觀卦
+  PopImage(
+    1320,
+    3000,
+    195,
+    260,
+    'assets/reference/永春佛手_觀卦.png',
+    '青茶',
+    '輕烘',
+    '永春佛手',
+    '觀卦',
+    '佛手觀心，靜照自明。',
+    'On a quiet bamboo table, Buddha\'s Hand tea leaves shaped like a palm rest with solemn elegance, inviting reflection. Distant mountains veiled in drifting clouds embody contemplation of world and self. Realistic Chinese style, gentle steam, swirling mists, dynamic yet serene atmosphere of inner vision and mindful clarity.',
+    '觀卦象徵觀照省思，佛手茶葉形似手掌，寓意觀世觀心。',
   ),
   // 8-6 比卦
   PopImage(
