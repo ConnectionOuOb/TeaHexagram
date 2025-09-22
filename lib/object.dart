@@ -27,5 +27,5 @@ class PopImage {
 
 
   get imageName => "$teaType - $teaMethod - $teaName - $gramName";
-  get imageText => "$description\n\n$reason";
-} 
+  get imageText => "$description$reason";
+}

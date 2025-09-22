@@ -41,16 +41,11 @@ Widget popUpImage(BuildContext context, PopImage popImage) {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(popImage.imageText, style: const TextStyle(fontSize: 22)),
+                          Text(popImage.description, style: const TextStyle(fontSize: 22)),
                           const SizedBox(height: 10),
                           const Divider(),
                           const SizedBox(height: 10),
-                          const Text(
-                            "提示詞:",
-                            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                          ),
-                          const SizedBox(height: 5),
-                          Text(popImage.prompt, style: const TextStyle(fontSize: 22)),
+                          Text(popImage.reason, style: const TextStyle(fontSize: 22)),
                         ],
                       ),
                     ),
