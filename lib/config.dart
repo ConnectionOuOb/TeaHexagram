@@ -736,17 +736,17 @@ List<PopImage> popImages = [
   ),
 
   // 第7行 (Y: 2630)
-  // 7-1 遯卦
+  // 7-1 遁卦
   PopImage(
     205,
     2630,
     195,
     260,
-    'assets/reference/白牡丹_遯卦.png',
+    'assets/reference/白牡丹_遁卦.png',
     '白茶',
     '萎凋',
     '白牡丹',
-    '遯卦',
+    '遁卦',
     '清雅隱逸，靜若牡丹。',
     'Remote mountain retreat, Bai Mudan white tea pale and refined in a celadon cup, radiating the aura of a reclusive sage. Towering peaks dissolve into rolling clouds, mist drifting endlessly. Realistic Chinese style, subtle light and shadow, dynamic interplay of steam and fog, atmosphere of profound solitude and wisdom.',
     '遯卦象徵隱退守靜，白牡丹茶色淡雅，如隱者之風。',
@@ -874,20 +874,20 @@ List<PopImage> popImages = [
     '古倉深處，磚茶緊壓堅硬，靜置木案待啟。茶氣潛藏，遠山暗淡，，寓閉塞待開之沉靜。',
     '否卦象徵閉塞難通，磚茶緊壓堅硬，需久泡方顯。',
   ),
-  // 8-2 翠卦
+  // 8-2 抹茶_萃卦
   PopImage(
     480,
     3000,
     195,
     260,
-    'assets/reference/壽眉_恆卦.png',
-    '白茶',
-    '萎凋',
-    '壽眉',
-    '恆卦',
-    '歲月恒久，茶香常新。',
-    'Ancient storied teahouse, Shoumei tea aged long in storage, its fragrance growing richer, resting freshly upon a bamboo table. Beyond, vast mountains and endless rivers stretch into eternity, symbolizing unceasing endurance. Realistic Chinese style, drifting steam, shifting mists, dynamic yet solemn atmosphere of longevity, constancy, and timeless strength.',
-    '恆卦象徵長久不息，壽眉耐儲久放愈香，正應長壽恆久之象。',
+    'assets/reference/抹茶_萃卦.png',
+    '綠茶',
+    '加花煎',
+    '抹茶',
+    '萃卦',
+    '萬葉同歸，一碗聚合.',
+    'Ancient Chinese teahouse table, matcha finely ground into vivid green powder, countless leaves united in one bowl. Distant mountains and rivers converge in harmony, symbolizing unity and gathering. Realistic style, soft natural light, drifting tea steam, dynamic motion of grinding, poetic and tranquil Chinese atmosphere.',
+    '萃卦象徵聚集合一，抹茶研磨成粉，萬葉化為一碗.',
   ),
   // 8-3 卦
   PopImage(

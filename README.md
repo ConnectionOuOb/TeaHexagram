@@ -3,7 +3,7 @@
 
 ## Demo
 - [TeaHexagram](https://connectionouob.github.io/TeaHexagram/)
-- [易方陣](https://connectionouob.github.io/茶、易經/)
+- [茶、易經](https://connectionouob.github.io/茶、易經/)
 
 ## Download
 - ```git clone https://github.com/ConnectionOuOb/TeaHexagram.git```
