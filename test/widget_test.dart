@@ -1,30 +1,28 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
+import 'package:hexagram/config.dart';
 import 'package:hexagram/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
+  test('hexagram catalog covers 64 unique teas and assets', () {
+    expect(popImages, hasLength(64));
+    expect(popImages.map((e) => e.gramName).toSet(), hasLength(64));
+    expect(popImages.map((e) => e.path2Image).toSet(), hasLength(64));
+    expect(popImages.any((e) => e.gramName.contains('无')), isFalse);
+  });
+
+  testWidgets('home screen shows tea hexagram title and zoom controls', (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(1280, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
     await tester.pumpWidget(const TeaHexagram());
-
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
     await tester.pump();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('茶卦易經'), findsWidgets);
+    expect(find.byTooltip('放大'), findsOneWidget);
+    expect(find.byTooltip('縮小'), findsOneWidget);
+    expect(find.byTooltip('重設檢視'), findsOneWidget);
   });
 }
