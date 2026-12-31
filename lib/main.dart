@@ -1,8 +1,11 @@
+import 'package:flutter/gestures.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
+
 import 'config.dart';
 import 'dialog.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/gestures.dart';
-import 'package:responsive_sizer/responsive_sizer.dart';
+import 'object.dart';
 
 void main() {
   runApp(const TeaHexagram());
@@ -11,6 +14,8 @@ void main() {
 class TeaHexagram extends StatelessWidget {
   const TeaHexagram({super.key});
 
+  static const Color _seed = Color(0xFF3F6B4A);
+
   @override
   Widget build(BuildContext context) {
     return ResponsiveSizer(
@@ -18,6 +23,17 @@ class TeaHexagram extends StatelessWidget {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
           title: tabName,
+          theme: ThemeData(
+            colorScheme: ColorScheme.fromSeed(seedColor: _seed),
+            useMaterial3: true,
+          ),
+          darkTheme: ThemeData(
+            colorScheme: ColorScheme.fromSeed(
+              seedColor: _seed,
+              brightness: Brightness.dark,
+            ),
+            useMaterial3: true,
+          ),
           home: const MainPage(),
         );
       },
@@ -33,116 +49,139 @@ class MainPage extends StatefulWidget {
 }
 
 class _MainPageState extends State<MainPage> {
+  static const double _minScale = 0.6;
+  static const double _maxScale = 4;
+  static const double _imageWidth = 2481;
+  static const double _imageHeight = 3544;
+
   double translateX = 0;
   double translateY = 0;
   double windowScale = 1;
 
+  void _setScale(double next) {
+    setState(() {
+      windowScale = next.clamp(_minScale, _maxScale);
+    });
+  }
+
+  void _resetView() {
+    setState(() {
+      translateX = 0;
+      translateY = 0;
+      windowScale = 1;
+    });
+  }
+
+  Future<void> _openTea(PopImage image) async {
+    await showDialog<void>(
+      context: context,
+      builder: (BuildContext context) => popUpImage(context, image),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    Size screenSize = MediaQuery.of(context).size;
-    double imageWidth = 2481;
-    double imageHeight = 3544;
-    double imageRatio = imageWidth / imageHeight;
-    double needWidth = screenSize.height * imageRatio;
-    double needHeight = screenSize.width / imageRatio;
-    double scaledWidth =
-        needWidth > screenSize.width ? screenSize.width : needWidth;
-    double scaledHeight =
-        needHeight < screenSize.height ? needHeight : screenSize.height;
-    double anchorX = (screenSize.width - scaledWidth) / 2;
-    double anchorY = (screenSize.height - scaledHeight) / 2;
-    double imageScaleWidth = scaledWidth / imageWidth;
-    double imageScaleHeight = scaledHeight / imageHeight;
-    return Scaffold(
-      body: Listener(
-        onPointerSignal: (pointerSignal) {
-          if (pointerSignal is PointerScrollEvent) {
-            setState(() {
-              double scaleChange = pointerSignal.scrollDelta.dy * -0.001;
-              windowScale += scaleChange;
-              if (windowScale < 0.1) windowScale = 0.1;
-            });
-          }
-        },
-        child: GestureDetector(
-          onPanUpdate: (details) {
-            setState(() {
-              translateX += details.delta.dx;
-              translateY += details.delta.dy;
-            });
-          },
-          child: Transform.scale(
-            scale: windowScale,
-            child: Transform.translate(
-              offset: Offset(translateX, translateY),
-              child: Container(
-                alignment: Alignment.center,
-                decoration: const BoxDecoration(
-                  image: DecorationImage(
-                    image: AssetImage("assets/background/MainView.png"),
-                    fit: BoxFit.contain,
-                  ),
-                ),
-                child: Stack(
-                  children: popImages.map((e) {
-                    return Positioned(
-                      left: e.x * imageScaleWidth + anchorX,
-                      top: e.y * imageScaleHeight + anchorY,
-                      width: e.width * imageScaleWidth,
-                      height: e.height * imageScaleHeight,
-                      child: GestureDetector(
-                        onTap: () {
-                          showDialog(
-                            context: context,
-                            builder: (BuildContext context) {
-                              return popUpImage(context, e);
-                            },
-                          );
-                        },
-                        child: Container(
-                            color: Colors.purpleAccent.withOpacity(0.3)),
+    final Size screenSize = MediaQuery.sizeOf(context);
+    const double imageRatio = _imageWidth / _imageHeight;
+    final double needWidth = screenSize.height * imageRatio;
+    final double needHeight = screenSize.width / imageRatio;
+    final double scaledWidth = needWidth > screenSize.width ? screenSize.width : needWidth;
+    final double scaledHeight = needHeight < screenSize.height ? needHeight : screenSize.height;
+    final double anchorX = (screenSize.width - scaledWidth) / 2;
+    final double anchorY = (screenSize.height - scaledHeight) / 2;
+    final double imageScaleWidth = scaledWidth / _imageWidth;
+    final double imageScaleHeight = scaledHeight / _imageHeight;
+    final ColorScheme colors = Theme.of(context).colorScheme;
+
+    return CallbackShortcuts(
+      bindings: <ShortcutActivator, VoidCallback>{
+        const SingleActivator(LogicalKeyboardKey.equal): () => _setScale(windowScale + 0.2),
+        const SingleActivator(LogicalKeyboardKey.minus): () => _setScale(windowScale - 0.2),
+        const SingleActivator(LogicalKeyboardKey.digit0): _resetView,
+      },
+      child: Focus(
+        autofocus: true,
+        child: Scaffold(
+          appBar: AppBar(
+            title: const Text('茶卦易經'),
+          ),
+          body: SafeArea(
+            child: Listener(
+              onPointerSignal: (PointerSignalEvent pointerSignal) {
+                if (pointerSignal is PointerScrollEvent) {
+                  _setScale(windowScale + pointerSignal.scrollDelta.dy * -0.001);
+                }
+              },
+              child: GestureDetector(
+                onPanUpdate: (DragUpdateDetails details) {
+                  setState(() {
+                    translateX += details.delta.dx;
+                    translateY += details.delta.dy;
+                  });
+                },
+                child: Transform.scale(
+                  scale: windowScale,
+                  child: Transform.translate(
+                    offset: Offset(translateX, translateY),
+                    child: Container(
+                      alignment: Alignment.center,
+                      decoration: const BoxDecoration(
+                        image: DecorationImage(
+                          image: AssetImage('assets/background/MainView.png'),
+                          fit: BoxFit.contain,
+                        ),
                       ),
-                    );
-                  }).toList(),
+                      child: Stack(
+                        children: popImages.map((PopImage image) {
+                          return Positioned(
+                            left: image.x * imageScaleWidth + anchorX,
+                            top: image.y * imageScaleHeight + anchorY,
+                            width: image.width * imageScaleWidth,
+                            height: image.height * imageScaleHeight,
+                            child: Semantics(
+                              button: true,
+                              label: image.imageName,
+                              child: Material(
+                                color: colors.primary.withValues(alpha: 0.18),
+                                child: InkWell(
+                                  onTap: () => _openTea(image),
+                                ),
+                              ),
+                            ),
+                          );
+                        }).toList(),
+                      ),
+                    ),
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-      ),
-      floatingActionButton: Container(
-        height: 100,
-        width: 50,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: Colors.purple.withOpacity(0.3),
-          borderRadius: BorderRadius.circular(10),
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            IconButton(
-              onPressed: () {
-                setState(() {
-                  windowScale += factor;
-                });
-              },
-              icon: const Icon(Icons.zoom_in, color: Colors.black),
-            ),
-            IconButton(
-              onPressed: () {
-                if (windowScale <= factor) return;
-
-                setState(() {
-                  windowScale -= factor;
-                });
-              },
-              icon: Icon(
-                Icons.zoom_out,
-                color: windowScale <= factor ? Colors.grey : Colors.black,
+          floatingActionButton: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              FloatingActionButton.small(
+                heroTag: 'zoom-in',
+                tooltip: '放大',
+                onPressed: windowScale >= _maxScale ? null : () => _setScale(windowScale + 0.2),
+                child: const Icon(Icons.zoom_in),
               ),
-            ),
-          ],
+              const SizedBox(height: 8),
+              FloatingActionButton.small(
+                heroTag: 'zoom-out',
+                tooltip: '縮小',
+                onPressed: windowScale <= _minScale ? null : () => _setScale(windowScale - 0.2),
+                child: const Icon(Icons.zoom_out),
+              ),
+              const SizedBox(height: 8),
+              FloatingActionButton.small(
+                heroTag: 'zoom-reset',
+                tooltip: '重設檢視',
+                onPressed: _resetView,
+                child: const Icon(Icons.center_focus_strong),
+              ),
+            ],
+          ),
         ),
       ),
     );

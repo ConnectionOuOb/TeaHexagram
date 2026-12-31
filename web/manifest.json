@@ -1,12 +1,12 @@
 {
-    "name": "hexagram",
-    "short_name": "hexagram",
+    "name": "茶卦易經",
+    "short_name": "茶卦易經",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "background_color": "#F4F7F2",
+    "theme_color": "#3F6B4A",
+    "description": "Tea Hexagram e-textbook",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {
