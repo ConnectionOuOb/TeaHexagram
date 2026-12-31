@@ -25,7 +25,6 @@ class PopImage {
     this.reason,
   );
 
-
-  get imageName => "$teaType - $teaMethod - $teaName - $gramName";
-  get imageText => "$description$reason";
+  String get imageName => '$teaType - $teaMethod - $teaName - $gramName';
+  String get imageText => '$description$reason';
 }

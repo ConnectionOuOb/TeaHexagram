@@ -1,16 +1,19 @@
-import 'object.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_tts/flutter_tts.dart';
+
+import 'object.dart';
 
 class Text2Speech extends StatefulWidget {
   const Text2Speech({
     super.key,
     required this.popImage,
-    required this.onOpen,
+    required this.showText,
+    required this.onToggleText,
   });
 
   final PopImage popImage;
-  final void Function() onOpen;
+  final bool showText;
+  final VoidCallback onToggleText;
 
   @override
   State<Text2Speech> createState() => _Text2SpeechState();
@@ -18,24 +21,35 @@ class Text2Speech extends StatefulWidget {
 
 class _Text2SpeechState extends State<Text2Speech> {
   final FlutterTts _flutterTts = FlutterTts();
+  bool _busy = false;
 
   @override
   void initState() {
     super.initState();
-
     _initTts();
   }
 
   Future<void> _initTts() async {
     await _flutterTts.awaitSpeakCompletion(true);
+    await _flutterTts.setLanguage('zh-TW');
   }
 
   Future<void> _speak() async {
-    await _flutterTts.speak(widget.popImage.imageText);
+    setState(() => _busy = true);
+    try {
+      await _flutterTts.speak(widget.popImage.imageText);
+    } finally {
+      if (mounted) {
+        setState(() => _busy = false);
+      }
+    }
   }
 
   Future<void> _reset() async {
     await _flutterTts.stop();
+    if (mounted) {
+      setState(() => _busy = false);
+    }
   }
 
   Future<void> _pause() async {
@@ -43,30 +57,35 @@ class _Text2SpeechState extends State<Text2Speech> {
   }
 
   @override
+  void dispose() {
+    _flutterTts.stop();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
+    return Wrap(
+      alignment: WrapAlignment.center,
+      spacing: 8,
+      runSpacing: 8,
       children: [
-        ElevatedButton(
-          onPressed: _speak,
+        FilledButton(
+          onPressed: _busy ? null : _speak,
           child: const Text('語音解說'),
         ),
-        const SizedBox(width: 20),
-        ElevatedButton(
+        OutlinedButton(
           onPressed: _reset,
           child: const Text('重置語音'),
         ),
-        const SizedBox(width: 20),
-        ElevatedButton(
+        OutlinedButton(
           onPressed: _pause,
           child: const Text('暫停語音'),
         ),
-        const SizedBox(width: 20),
-        ElevatedButton(
-          onPressed: widget.onOpen,
-          child: Text(widget.popImage.isShow ? '隱藏文字' : '顯示文字'),
+        OutlinedButton(
+          onPressed: widget.onToggleText,
+          child: Text(widget.showText ? '隱藏文字' : '顯示文字'),
         ),
       ],
     );
   }
-} 
+}
