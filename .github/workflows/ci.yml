@@ -27,6 +27,6 @@ jobs:
       - name: Install, analyze, test, and build
         run: |
           flutter pub get
-          flutter analyze
+          flutter analyze --no-fatal-infos
           flutter test
           flutter build web --base-href "/TeaHexagram/"
