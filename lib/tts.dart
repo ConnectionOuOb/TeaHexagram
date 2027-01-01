@@ -30,14 +30,20 @@ class _Text2SpeechState extends State<Text2Speech> {
   }
 
   Future<void> _initTts() async {
-    await _flutterTts.awaitSpeakCompletion(true);
-    await _flutterTts.setLanguage('zh-TW');
+    try {
+      await _flutterTts.awaitSpeakCompletion(true);
+      await _flutterTts.setLanguage('zh-TW');
+    } catch (_) {
+      // Speech engines are optional on some platforms and in tests.
+    }
   }
 
   Future<void> _speak() async {
     setState(() => _busy = true);
     try {
       await _flutterTts.speak(widget.popImage.imageText);
+    } catch (_) {
+      // Keep the dialog usable if speech synthesis is unavailable.
     } finally {
       if (mounted) {
         setState(() => _busy = false);
@@ -46,14 +52,21 @@ class _Text2SpeechState extends State<Text2Speech> {
   }
 
   Future<void> _reset() async {
-    await _flutterTts.stop();
+    try {
+      await _flutterTts.stop();
+    } catch (_) {}
     if (mounted) {
       setState(() => _busy = false);
     }
   }
 
   Future<void> _pause() async {
-    await _flutterTts.pause();
+    try {
+      await _flutterTts.pause();
+    } catch (_) {}
+    if (mounted) {
+      setState(() => _busy = false);
+    }
   }
 
   @override

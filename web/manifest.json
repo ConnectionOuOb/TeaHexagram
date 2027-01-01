@@ -5,7 +5,7 @@
     "display": "standalone",
     "background_color": "#F4F7F2",
     "theme_color": "#3F6B4A",
-    "description": "Tea Hexagram e-textbook",
+    "description": "茶卦易經互動電子教材，將茶品對應六十四卦。Tea Hexagram interactive e-textbook mapping teas to the 64 hexagrams.",
     "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
