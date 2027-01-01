@@ -17,19 +17,15 @@ class _TeaDialog extends StatefulWidget {
 }
 
 class _TeaDialogState extends State<_TeaDialog> {
-  late bool _showText;
-
-  @override
-  void initState() {
-    super.initState();
-    _showText = widget.popImage.isShow;
-  }
+  bool _showText = true;
 
   @override
   Widget build(BuildContext context) {
     final Size size = MediaQuery.sizeOf(context);
     final bool wide = size.width >= 768;
     final PopImage popImage = widget.popImage;
+    final double dialogWidth = wide ? 720 : (size.width * 0.92).clamp(280, size.width);
+    final double dialogHeight = (size.height * 0.62).clamp(240, size.height * 0.8);
 
     final Widget image = Image.asset(
       popImage.path2Image,
@@ -52,8 +48,8 @@ class _TeaDialogState extends State<_TeaDialog> {
     return AlertDialog(
       title: Text(popImage.imageName),
       content: SizedBox(
-        width: wide ? 720 : size.width * 0.9,
-        height: size.height * 0.62,
+        width: dialogWidth,
+        height: dialogHeight,
         child: wide
             ? Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -83,7 +79,6 @@ class _TeaDialogState extends State<_TeaDialog> {
           onToggleText: () {
             setState(() {
               _showText = !_showText;
-              popImage.isShow = _showText;
             });
           },
         ),
